@@ -4,13 +4,42 @@
 <meta charset="utf-8">
 <meta name="theme-color" content="#171412">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<base href="/">
 <title>Ajwa House of Fast Food | Bhiwandi</title>
-<meta name="description" content="Ajwa House of Fast Food, Millat Nagar, Road Number 4, Bhiwandi. Browse the menu and order on Crisfood.">
+<meta name="description" content="Pizza, burgers, shawarma, sandwiches and chaat at Millat Nagar, Bhiwandi. Browse the full menu and order on Crisfood, WhatsApp or call.">
+<meta name="robots" content="index,follow" id="rb">
+<link rel="canonical" href="https://ajwa-house-of-fast-food.vercel.app/" id="cn">
+<link rel="icon" href="/assets/logo.webp" type="image/webp">
+<meta property="og:site_name" content="Ajwa House of Fast Food">
+<meta property="og:locale" content="en_IN">
 <meta property="og:title" content="Ajwa House of Fast Food | Bhiwandi">
-<meta property="og:description" content="Browse the menu and order on Crisfood.">
-<meta property="og:type" content="restaurant">
+<meta property="og:description" content="Pizza, burgers, shawarma, sandwiches and chaat in Millat Nagar, Bhiwandi. Order on Crisfood, WhatsApp or call.">
+<meta property="og:type" content="restaurant.restaurant">
+<meta property="og:url" content="https://ajwa-house-of-fast-food.vercel.app/">
+<meta property="og:image" content="https://ajwa-house-of-fast-food.vercel.app/assets/photos/hero.jpg">
+<meta property="og:image:alt" content="A juicy burger with french fries from Ajwa House of Fast Food">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="CANONICAL_URL_HERE">
+<meta name="twitter:title" content="Ajwa House of Fast Food | Bhiwandi">
+<meta name="twitter:description" content="Pizza, burgers, shawarma, sandwiches and chaat in Millat Nagar, Bhiwandi.">
+<meta name="twitter:image" content="https://ajwa-house-of-fast-food.vercel.app/assets/photos/hero.jpg">
+<script type="application/ld+json">
+{
+ "@context":"https://schema.org",
+ "@type":"FastFoodRestaurant",
+ "name":"Ajwa House of Fast Food",
+ "url":"https://ajwa-house-of-fast-food.vercel.app/",
+ "image":"https://ajwa-house-of-fast-food.vercel.app/assets/photos/hero.jpg",
+ "logo":"https://ajwa-house-of-fast-food.vercel.app/assets/logo.webp",
+ "telephone":"+918888855313",
+ "priceRange":"₹200-400",
+ "servesCuisine":["Fast food","Pizza","Burgers","Sandwiches","Shawarma","Chaat"],
+ "hasMenu":"https://ajwa-house-of-fast-food.vercel.app/menu",
+ "address":{"@type":"PostalAddress","streetAddress":"Millat Nagar, Road Number 4, Nashik Rd","addressLocality":"Bhiwandi","addressRegion":"Maharashtra","postalCode":"421302","addressCountry":"IN"},
+ "geo":{"@type":"GeoCoordinates","latitude":19.3137376,"longitude":73.0724032},
+ "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],"opens":"11:00","closes":"23:00"}],
+ "sameAs":["https://www.instagram.com/ajwa_fastfood/","https://crisfood.com/restaurant-details/ajwa-house-of-fast-food-5fa4021d921db","https://www.zomato.com/mumbai/ajwa-house-of-fast-food-bhiwandi-thane"]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -20,20 +49,22 @@
 </head>
 <body>
 <div id="prog" aria-hidden="true"></div>
+<div class="offer" id="offer" hidden><a href="/menu"></a></div>
 <header id="hd"><div class="wrap">
- <a class="logo" href="#/" aria-label="Ajwa House of Fast Food, home"><img data-logo src="assets/logo.webp" alt="Ajwa House of Fast Food" width="102" height="42"></a>
- <nav aria-label="Main"><ul><li><a href="#/">Home</a></li><li><a href="#/menu">Menu</a></li><li><a href="#/about">About</a></li><li><a href="#/location">Location</a></li></ul></nav>
+ <a class="logo" href="/" aria-label="Ajwa House of Fast Food, home"><img data-logo src="assets/logo.webp" alt="Ajwa House of Fast Food" width="102" height="42"></a>
+ <nav aria-label="Main"><ul><li><a href="/">Home</a></li><li><a href="/menu">Menu</a></li><li><a href="/about">About</a></li><li><a href="/location">Location</a></li></ul></nav>
  <div class="hd-r"><button class="btn btn-cta" data-order style="min-height:40px;padding:0 18px">Order now</button>
  <button class="burger" id="bg" aria-label="Open menu" aria-expanded="false">☰</button></div>
 </div>
-<div class="drawer" id="dr"><a href="#/">Home</a><a href="#/menu">Menu</a><a href="#/about">About</a><a href="#/location">Location</a></div>
+<div class="drawer" id="dr"><a href="/">Home</a><a href="/menu">Menu</a><a href="/about">About</a><a href="/location">Location</a></div>
 </header>
 
 <main id="top">
 <section class="hero" data-page="home" style="padding:0"><div class="wrap">
  <div><div class="kick">Ajwa<small>House of fast food</small></div><h1><span class="ln"><span>Big flavour.</span></span><span class="ln o"><span>Big cravings.</span></span></h1>
  <p>Freshly prepared favourites made for every craving.</p>
- <div class="acts"><button class="btn btn-cta" data-order>Order now</button><a class="btn btn-ghost" href="#/menu">Explore menu</a></div></div>
+ <div class="acts"><button class="btn btn-cta" data-order>Order now</button><a class="btn btn-ghost" href="/menu">Explore menu</a></div>
+ <div class="open-pill js-open" hidden></div></div>
  <div class="plate" role="img" aria-label="A juicy burger with french fries"><i class="halo"></i><div class="tilt"><img class="hero-img" alt="" width="800" height="800" fetchpriority="high" decoding="async" data-ph="hero"></div><div class="pz" aria-hidden="true"><svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="pzc" cx="50%" cy="45%" r="55%"><stop offset="70%" stop-color="#e9ab5c"/><stop offset="100%" stop-color="#b86f26"/></radialGradient><radialGradient id="pzh" cx="45%" cy="40%" r="60%"><stop offset="0%" stop-color="#ffd978"/><stop offset="100%" stop-color="#eea23a"/></radialGradient></defs><circle cx="100" cy="100" r="97" fill="url(#pzc)"/><circle cx="100" cy="100" r="88" fill="none" stroke="#a5611f" stroke-opacity=".45" stroke-width="2"/><circle cx="100" cy="100" r="84" fill="#c2381d"/><circle cx="100" cy="100" r="80" fill="url(#pzh)"/><ellipse cx="78.2" cy="56.7" rx="9.9" ry="4.3" fill="#ffe9a8" opacity=".45" transform="rotate(137 100 100)"/><ellipse cx="49.7" cy="110.3" rx="11.5" ry="4.9" fill="#ffe9a8" opacity=".45" transform="rotate(22 100 100)"/><ellipse cx="91.8" cy="46.7" rx="6.5" ry="5.7" fill="#ffe9a8" opacity=".45" transform="rotate(144 100 100)"/><ellipse cx="53.4" cy="65.7" rx="9.8" ry="7.8" fill="#ffe9a8" opacity=".45" transform="rotate(147 100 100)"/><ellipse cx="110.6" cy="44.1" rx="7.3" ry="6.2" fill="#ffe9a8" opacity=".45" transform="rotate(34 100 100)"/><ellipse cx="73.9" cy="55.9" rx="6.7" ry="5.2" fill="#ffe9a8" opacity=".45" transform="rotate(174 100 100)"/><ellipse cx="60.4" cy="110.1" rx="9.8" ry="5.5" fill="#ffe9a8" opacity=".45" transform="rotate(140 100 100)"/><ellipse cx="126.3" cy="108.0" rx="9.7" ry="6.0" fill="#ffe9a8" opacity=".45" transform="rotate(136 100 100)"/><ellipse cx="91.0" cy="77.0" rx="9.5" ry="5.8" fill="#ffe9a8" opacity=".45" transform="rotate(76 100 100)"/><circle cx="67.3" cy="58.4" r="3.9" fill="#b86a22" opacity=".35"/><circle cx="45.6" cy="74.0" r="3.2" fill="#b86a22" opacity=".35"/><circle cx="79.7" cy="93.3" r="3.5" fill="#b86a22" opacity=".35"/><circle cx="44.5" cy="101.6" r="2.4" fill="#b86a22" opacity=".35"/><circle cx="79.5" cy="156.3" r="3.1" fill="#b86a22" opacity=".35"/><circle cx="160.1" cy="45.1" r="3.4" fill="#b86a22" opacity=".35"/><circle cx="137.6" cy="141.4" r="2.9" fill="#b86a22" opacity=".35"/><circle cx="80.5" cy="99.6" r="4.0" fill="#b86a22" opacity=".35"/><circle cx="43.9" cy="47.2" r="2.7" fill="#b86a22" opacity=".35"/><circle cx="125.6" cy="43.4" r="3.8" fill="#b86a22" opacity=".35"/><circle cx="75.2" cy="110.1" r="3.7" fill="#b86a22" opacity=".35"/><circle cx="92.9" cy="128.2" r="4.2" fill="#b86a22" opacity=".35"/><circle cx="80.1" cy="157.3" r="2.9" fill="#b86a22" opacity=".35"/><circle cx="114.4" cy="99.2" r="2.5" fill="#b86a22" opacity=".35"/><line x1="100" y1="100" x2="173.9" y2="130.6" stroke="#7a3f14" stroke-opacity=".3" stroke-width="1.3"/><line x1="100" y1="100" x2="130.6" y2="173.9" stroke="#7a3f14" stroke-opacity=".3" stroke-width="1.3"/><line x1="100" y1="100" x2="69.4" y2="173.9" stroke="#7a3f14" stroke-opacity=".3" stroke-width="1.3"/><line x1="100" y1="100" x2="26.1" y2="130.6" stroke="#7a3f14" stroke-opacity=".3" stroke-width="1.3"/><line x1="100" y1="100" x2="26.1" y2="69.4" stroke="#7a3f14" stroke-opacity=".3" stroke-width="1.3"/><line x1="100" y1="100" x2="69.4" y2="26.1" stroke="#7a3f14" stroke-opacity=".3" stroke-width="1.3"/><line x1="100" y1="100" x2="130.6" y2="26.1" stroke="#7a3f14" stroke-opacity=".3" stroke-width="1.3"/><line x1="100" y1="100" x2="173.9" y2="69.4" stroke="#7a3f14" stroke-opacity=".3" stroke-width="1.3"/><g><circle cx="100.0" cy="128.0" r="11.5" fill="#b02a1c"/><circle cx="100.0" cy="128.0" r="11.5" fill="none" stroke="#d9503a" stroke-width="1.2" opacity=".7"/><circle cx="97.0" cy="126.0" r="1.6" fill="#7f1d13"/><circle cx="103.5" cy="129.5" r="1.4" fill="#7f1d13"/><circle cx="99.0" cy="132.0" r="1.2" fill="#7f1d13"/></g><g><circle cx="75.8" cy="86.0" r="11.5" fill="#b02a1c"/><circle cx="75.8" cy="86.0" r="11.5" fill="none" stroke="#d9503a" stroke-width="1.2" opacity=".7"/><circle cx="72.8" cy="84.0" r="1.6" fill="#7f1d13"/><circle cx="79.3" cy="87.5" r="1.4" fill="#7f1d13"/><circle cx="74.8" cy="90.0" r="1.2" fill="#7f1d13"/></g><g><circle cx="124.2" cy="86.0" r="11.5" fill="#b02a1c"/><circle cx="124.2" cy="86.0" r="11.5" fill="none" stroke="#d9503a" stroke-width="1.2" opacity=".7"/><circle cx="121.2" cy="84.0" r="1.6" fill="#7f1d13"/><circle cx="127.7" cy="87.5" r="1.4" fill="#7f1d13"/><circle cx="123.2" cy="90.0" r="1.2" fill="#7f1d13"/></g><g><circle cx="150.2" cy="129.0" r="11.5" fill="#b02a1c"/><circle cx="150.2" cy="129.0" r="11.5" fill="none" stroke="#d9503a" stroke-width="1.2" opacity=".7"/><circle cx="147.2" cy="127.0" r="1.6" fill="#7f1d13"/><circle cx="153.7" cy="130.5" r="1.4" fill="#7f1d13"/><circle cx="149.2" cy="133.0" r="1.2" fill="#7f1d13"/></g><g><circle cx="100.0" cy="158.0" r="11.5" fill="#b02a1c"/><circle cx="100.0" cy="158.0" r="11.5" fill="none" stroke="#d9503a" stroke-width="1.2" opacity=".7"/><circle cx="97.0" cy="156.0" r="1.6" fill="#7f1d13"/><circle cx="103.5" cy="159.5" r="1.4" fill="#7f1d13"/><circle cx="99.0" cy="162.0" r="1.2" fill="#7f1d13"/></g><g><circle cx="49.8" cy="129.0" r="11.5" fill="#b02a1c"/><circle cx="49.8" cy="129.0" r="11.5" fill="none" stroke="#d9503a" stroke-width="1.2" opacity=".7"/><circle cx="46.8" cy="127.0" r="1.6" fill="#7f1d13"/><circle cx="53.3" cy="130.5" r="1.4" fill="#7f1d13"/><circle cx="48.8" cy="133.0" r="1.2" fill="#7f1d13"/></g><g><circle cx="49.8" cy="71.0" r="11.5" fill="#b02a1c"/><circle cx="49.8" cy="71.0" r="11.5" fill="none" stroke="#d9503a" stroke-width="1.2" opacity=".7"/><circle cx="46.8" cy="69.0" r="1.6" fill="#7f1d13"/><circle cx="53.3" cy="72.5" r="1.4" fill="#7f1d13"/><circle cx="48.8" cy="75.0" r="1.2" fill="#7f1d13"/></g><g><circle cx="100.0" cy="42.0" r="11.5" fill="#b02a1c"/><circle cx="100.0" cy="42.0" r="11.5" fill="none" stroke="#d9503a" stroke-width="1.2" opacity=".7"/><circle cx="97.0" cy="40.0" r="1.6" fill="#7f1d13"/><circle cx="103.5" cy="43.5" r="1.4" fill="#7f1d13"/><circle cx="99.0" cy="46.0" r="1.2" fill="#7f1d13"/></g><g><circle cx="150.2" cy="71.0" r="11.5" fill="#b02a1c"/><circle cx="150.2" cy="71.0" r="11.5" fill="none" stroke="#d9503a" stroke-width="1.2" opacity=".7"/><circle cx="147.2" cy="69.0" r="1.6" fill="#7f1d13"/><circle cx="153.7" cy="72.5" r="1.4" fill="#7f1d13"/><circle cx="149.2" cy="75.0" r="1.2" fill="#7f1d13"/></g><ellipse cx="142.5" cy="111.4" rx="8.5" ry="4.2" fill="#3f7d3a" transform="rotate(55 142.5 111.4)"/><ellipse cx="102.3" cy="143.9" rx="8.5" ry="4.2" fill="#3f7d3a" transform="rotate(127 102.3 143.9)"/><ellipse cx="58.9" cy="115.8" rx="8.5" ry="4.2" fill="#3f7d3a" transform="rotate(199 58.9 115.8)"/><ellipse cx="72.3" cy="65.8" rx="8.5" ry="4.2" fill="#3f7d3a" transform="rotate(271 72.3 65.8)"/><ellipse cx="124.0" cy="63.1" rx="8.5" ry="4.2" fill="#3f7d3a" transform="rotate(343 124.0 63.1)"/></svg></div><div class="can" aria-hidden="true"><svg viewBox="0 0 100 200" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="cnb" x1="0" x2="1"><stop offset="0" stop-color="#3a312b"/><stop offset=".45" stop-color="#1d1815"/><stop offset="1" stop-color="#2b241f"/></linearGradient><linearGradient id="cno" x1="0" x2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset=".5" stop-color="#F45D22"/><stop offset="1" stop-color="#b9400e"/></linearGradient><linearGradient id="cnr" x1="0" x2="1"><stop offset="0" stop-color="#8d8680"/><stop offset=".5" stop-color="#e9e3dc"/><stop offset="1" stop-color="#8d8680"/></linearGradient><clipPath id="cnc"><path d="M20 46C20 35 29 29 35 27L65 27C71 29 80 35 80 46L82 152C82 164 76 172 66 174L34 174C24 172 18 164 18 152Z"/></clipPath></defs><path d="M20 46C20 35 29 29 35 27L65 27C71 29 80 35 80 46L82 152C82 164 76 172 66 174L34 174C24 172 18 164 18 152Z" fill="url(#cnb)"/><g clip-path="url(#cnc)"><path d="M10 96C34 84 62 108 92 92L92 132C62 148 34 124 10 138Z" fill="url(#cno)"/><path d="M10 143C34 131 62 155 92 139" fill="none" stroke="#FFF4E6" stroke-opacity=".7" stroke-width="2"/><rect x="25" y="34" width="7" height="136" rx="3.5" fill="#fff" opacity=".16"/><rect class="sheen" x="-30" y="20" width="22" height="170" fill="#fff" opacity=".28" transform="skewX(-18)"/></g><ellipse cx="50" cy="27" rx="16" ry="4.5" fill="url(#cnr)"/><ellipse cx="50" cy="27" rx="12" ry="3" fill="#6f6862"/><path d="M45 25.5h10" stroke="#d8d1ca" stroke-width="1.6" stroke-linecap="round"/><g fill="#fff"><ellipse cx="38" cy="62" rx="2.2" ry="3" opacity=".45"/><ellipse cx="62" cy="74" rx="1.8" ry="2.6" opacity=".4"/><ellipse cx="45" cy="86" rx="1.5" ry="2.1" opacity=".35"/><ellipse cx="70" cy="58" rx="1.4" ry="2" opacity=".35"/><ellipse cx="33" cy="150" rx="2" ry="2.8" opacity=".4"/><ellipse cx="64" cy="156" rx="2.4" ry="3.2" opacity=".42"/><ellipse cx="50" cy="164" rx="1.5" ry="2.2" opacity=".35"/></g></svg></div><div class="embers" id="emb"></div><span class="hc b"><b>★ 4.2</b> on Google</span></div>
 </div></section>
 
@@ -42,7 +73,7 @@
 <section data-page="home" id="cravings" style="padding-bottom:8px"><div class="wrap"><div class="sec-h"><h2>Pick your craving</h2></div><div class="cc" id="cc"></div>
 <div class="cx" id="cx"><div class="cx-list" id="cxl"></div><div class="cx-stage" id="cxs" aria-live="polite"></div></div></div></section>
 <section data-page="home" id="favs"><div class="wrap">
- <div class="sec-h"><h2>Customer favourites</h2><a class="btn btn-ghost" href="#/menu">Full menu</a></div><div class="grid" id="popular"></div></div></section>
+ <div class="sec-h"><h2>Customer favourites</h2><a class="btn btn-ghost" href="/menu">Full menu</a></div><div class="grid" id="popular"></div></div></section>
 
 <div class="pg" data-page="menu"><div class="wrap"><h1>Our menu</h1><p>Browse by category, then order on Crisfood.</p></div></div>
 <section id="menu" data-page="menu"><div class="wrap ml"><div class="cats" id="cats" role="group" aria-label="Menu categories"></div><div>
@@ -55,7 +86,7 @@
 
 <div class="pg" data-page="about"><div class="wrap"><h1>About Ajwa</h1><p>A local fast-food spot in Millat Nagar, Bhiwandi.</p></div></div>
 <section class="story" data-page="about" id="about"><div class="wrap">
- <div><h2>Our story</h2><p style="margin-top:18px">Ajwa House of Fast Food is a local fast-food spot in Millat Nagar, Bhiwandi. [Placeholder: add the real story, founders and year here.]</p></div>
+ <div><h2>Our story</h2><div id="story" style="margin-top:18px"></div></div>
  <div><figure class="ap"><img data-ph="about" loading="lazy" decoding="async" width="800" height="500"></figure><div class="why" id="why"></div></div>
 </div></section>
 
@@ -69,34 +100,53 @@
 <section data-page="location" id="location"><div class="wrap loc">
  <div><h2 style="font-size:clamp(30px,6vw,52px)">Find us</h2>
   <p style="font-size:18px;margin:16px 0"><strong>Ajwa House of Fast Food</strong><br>Millat Nagar,<br>Road Number 4, Nashik Rd,<br>Bhiwandi,<br>Maharashtra 421302</p>
-  <div class="facts"><span>★ 4.2 on Google · 1,678 reviews</span><span>₹200–400 per person</span><span>Dine-in</span><span>Drive-through</span><span>No-contact delivery</span></div>
+  <div class="facts"><span class="js-open" hidden></span><span>★ 4.2 on Google · 1,678 reviews</span><span>₹200–400 per person</span><span>Dine-in</span><span>Drive-through</span><span>No-contact delivery</span></div>
+  <p class="fine" id="delivery" style="text-align:left;margin:0 0 14px" hidden></p>
   <a class="btn" style="background:var(--ajwa-charcoal);color:#fff" id="dir" target="_blank" rel="noopener">Get directions</a>
   <div class="contact" id="contact"></div>
   <table class="hours" id="hrs"></table></div>
- <div class="mapbox" id="map">Map appears here once a Google Maps embed URL is added to the config.</div>
+ <div class="mapbox" id="map">Loading map…</div>
 </div></section>
 
 <section class="hungry" data-page="home about menu"><img class="cta-bg" data-ph="cta" alt="" aria-hidden="true" loading="lazy" decoding="async"><div class="wrap"><h2>Hungry yet?</h2><p style="font-size:20px">Your next craving is just a click away.</p>
- <div class="acts"><a class="btn btn-dark" data-p="crisfood" target="_blank" rel="noopener">Order on Crisfood</a></div></div></section>
+ <div class="acts"><a class="btn btn-dark" data-p="crisfood" target="_blank" rel="noopener">Order on Crisfood</a><a class="btn btn-ghost js-wa" target="_blank" rel="noopener" hidden>Order on WhatsApp</a></div></div></section>
+
+<div class="pg" data-page="privacy"><div class="wrap"><h1>Privacy policy</h1><p>Short and simple.</p></div></div>
+<section class="legal" data-page="privacy"><div class="wrap">
+ <h2>What we collect</h2>
+ <p>This website has no accounts, sign-ups or forms, and we do not ask for your name, email or address here.</p>
+ <h2>Analytics</h2>
+ <p>We use Vercel Web Analytics to count visits and see which pages are popular. It does not use cookies to follow you around the web.</p>
+ <h2>Other services</h2>
+ <p>Fonts and the map load from Google, and some photos load from Unsplash, so those providers may receive your IP address when the page loads. When you tap Order, Call, WhatsApp, Instagram or Directions you leave this site, and Crisfood, WhatsApp, Instagram or Google handle your data under their own policies. Orders are fulfilled by the platform you choose.</p>
+ <h2>Contact</h2>
+ <p>Questions about this policy? Call us on <a id="pvph"></a> or visit us at Millat Nagar, Road Number 4, Nashik Rd, Bhiwandi 421302.</p>
+</div></section>
+
+<section class="nf" data-page="notfound"><div class="wrap"><h1>Page not found</h1><p>That page does not exist. Let's get you back to the food.</p><div class="acts"><a class="btn btn-cta" href="/">Back to home</a><a class="btn" style="background:var(--ajwa-charcoal);color:#fff" href="/menu">See the menu</a></div></div></section>
+
+<noscript><section><div class="wrap"><h2>Ajwa House of Fast Food, Bhiwandi</h2><p>Millat Nagar, Road Number 4, Nashik Rd, Bhiwandi, Maharashtra 421302. Open daily 11 AM to 11 PM. Call <a href="tel:+918888855313">+91 88888 55313</a>. Please turn on JavaScript to see the full menu.</p></div></section></noscript>
 </main>
 
 <footer><div class="wrap">
- <div><img data-logo src="assets/logo.webp" alt="Ajwa House of Fast Food" width="196" height="80" style="height:80px;width:auto;margin-bottom:8px"><p style="opacity:.7;max-width:36ch">Millat Nagar, Road Number 4, Bhiwandi.</p><p style="opacity:.6;font-size:13px">© <span id="yr"></span> Ajwa House of Fast Food</p></div>
- <div><a href="#/">Home</a><a href="#/menu">Menu</a><a href="#/about">About</a><a href="#/location">Location</a></div>
+ <div><img data-logo src="assets/logo.webp" alt="Ajwa House of Fast Food" width="196" height="80" style="height:80px;width:auto;margin-bottom:8px"><p style="opacity:.7;max-width:36ch">Millat Nagar, Road Number 4, Bhiwandi.</p><p style="opacity:.6;font-size:13px">© <span id="yr"></span> Ajwa House of Fast Food</p><p id="fssai" style="opacity:.6;font-size:13px;margin:4px 0 0" hidden></p></div>
+ <div><a href="/">Home</a><a href="/menu">Menu</a><a href="/about">About</a><a href="/location">Location</a><a href="/privacy">Privacy policy</a></div>
  <div><a data-p="crisfood" target="_blank" rel="noopener">Crisfood</a><a data-p="swiggy" target="_blank" rel="noopener">Swiggy</a><a data-p="zomato" target="_blank" rel="noopener">Zomato</a><a data-l="instagram" target="_blank" rel="noopener">Instagram</a><a id="fph">Phone</a><a data-l="googleMaps" target="_blank" rel="noopener">Google Maps</a></div>
-</div><div class="wrap credits-wrap"><p class="credits" id="credits"></p></div></footer>
+</div></footer>
+
+<nav class="qa" id="qa" aria-label="Quick actions"><a id="qaCall" aria-label="Call us" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a><a id="qaWa" class="js-wa" aria-label="Chat on WhatsApp" target="_blank" rel="noopener" hidden><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a><button class="qa-o" data-order>Order now <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></nav>
 
 <button class="top" id="top-btn" aria-label="Back to top">↑</button>
 
 <dialog id="od" aria-labelledby="odt"><i class="grab"></i><button class="x" aria-label="Close" data-close>✕</button>
  <div class="dh od"><div class="od-art" id="oda" aria-hidden="true"></div><h2 id="odt">Where would you like to order?</h2>
- <div class="platforms"><a class="btn pf sw" data-p="crisfood" target="_blank" rel="noopener">Crisfood</a></div>
+ <div class="platforms"><a class="btn pf sw" data-p="crisfood" target="_blank" rel="noopener">Crisfood</a><a class="btn pf wa js-wa" target="_blank" rel="noopener" hidden>WhatsApp</a></div>
  <p class="fine">We'll redirect you to the selected platform.</p></div></dialog>
 
 <dialog id="fd" aria-labelledby="fdt"><i class="grab"></i><button class="x" aria-label="Close" data-close>✕</button><div id="fdb"></div></dialog>
 <dialog id="lb" class="lb" aria-label="Gallery image"><button class="x" aria-label="Close" data-close>✕</button><div class="big" id="lbb" role="img" aria-label="Placeholder gallery image"></div></dialog>
 
-<script type="application/ld+json" id="ld"></script>
+<script defer src="/_vercel/insights/script.js"></script>
 <script src="js/photos.js" defer></script>
 <script src="js/data.js" defer></script>
 <script src="js/app.js" defer></script>

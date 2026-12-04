@@ -31,9 +31,6 @@ function pageIn(){$$("[data-page]:not([hidden])").forEach(e=>{e.classList.remove
 if(!RM){const eb=$("#emb");for(let i=0;i<16;i++){const q=document.createElement("s");q.style.cssText=`--l:${12+(i*53%76)}%;--z:${3+(i*7%4)}px;--t:${4.5+(i*13%30)/10}s;--d:${(i*0.55)%5}s;--dx:${(i%2?1:-1)*(20+(i*17%60))}px`;eb.append(q)}}
 /* real photos: hero, about, CTA, credits */
 document.querySelectorAll("[data-ph]").forEach(i=>{const k=i.dataset.ph,big=k==="hero";i.src=imgUrl(k,big?900:1200);i.srcset=imgSet(k);i.sizes=big?"(min-width:900px) 520px,90vw":"(min-width:900px) 560px,92vw";if(k!=="cta")i.alt=PH[k].alt;if(!big)i.classList.add("fx");i.onerror=()=>imgFail(i)});
-(function(){const used=[...new Set(["hero","about","cta",...GALLERY,...Object.values(PHOTO_BY_CATEGORY),...Object.values(PHOTO_BY_ITEM),...Object.values(PHOTO_FOR_TILE)])];
- const who={};used.filter(k=>!PH[k].own).forEach(k=>{(who[PH[k].by]=who[PH[k].by]||[]).push(k)});
- $("#credits").innerHTML="Photos by "+Object.entries(who).map(([n,ks])=>`<a href="https://unsplash.com/photos/${PH[ks[0]].page}${UTM}" target="_blank" rel="noopener">${n}</a>`).join(", ")+' on <a href="https://unsplash.com/'+UTM+'" target="_blank" rel="noopener">Unsplash</a>. Food photos are illustrative and may not show Ajwa\'s exact dishes.'})();
 /* dialogs: animated close, swipe-down to close (phones), order-chooser artwork */
 function closeDlg(d){if(!d||!d.open)return;if(RM){d.close();return}d.classList.add("closing");setTimeout(()=>{d.close();d.classList.remove("closing")},250)}
 document.querySelectorAll("dialog:not(.lb)").forEach(d=>{let y0=null,dy=0;
@@ -46,18 +43,18 @@ document.querySelectorAll("dialog:not(.lb)").forEach(d=>{let y0=null,dy=0;
 /* categories */
 let cat="All",term="",veg=null;
 function setCat(c){cat=c;$$("#cats .chip").forEach(x=>{const on=x.textContent===c;x.setAttribute("aria-pressed",on);if(on)x.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})});render()}
-$("#cc").replaceChildren(...categories.map((c,i)=>{const b=document.createElement("button");b.style.setProperty("--i",i);b.innerHTML=`<b>${PHOTO_FOR_TILE[c]||PHOTO_BY_CATEGORY[c]?`<img class="tp fx" loading="lazy" decoding="async" alt="" src="${imgUrl(PHOTO_FOR_TILE[c]||PHOTO_BY_CATEGORY[c],300)}" onerror="imgFail(this)">`:`<span class="em">${catEmoji[c]}</span>`}<em>${menu.filter(m=>m.category===c).length}</em></b>${c}`;b.onclick=()=>{location.hash="#/menu?cat="+encodeURIComponent(c)};return b}));
+$("#cc").replaceChildren(...categories.map((c,i)=>{const b=document.createElement("button");b.style.setProperty("--i",i);b.innerHTML=`<b>${PHOTO_FOR_TILE[c]||PHOTO_BY_CATEGORY[c]?`<img class="tp fx" loading="lazy" decoding="async" alt="" src="${imgUrl(PHOTO_FOR_TILE[c]||PHOTO_BY_CATEGORY[c],300)}" onerror="imgFail(this)">`:`<span class="em">${catEmoji[c]}</span>`}<em>${menu.filter(m=>m.category===c).length}</em></b>${c}`;b.onclick=()=>go("/menu?cat="+encodeURIComponent(c));return b}));
 $$("#vf .chip").forEach(b=>b.onclick=()=>{const v=b.dataset.v==="1";veg=veg===v?null:v;$$("#vf .chip").forEach(x=>x.setAttribute("aria-pressed",veg!==null&&(x.dataset.v==="1")===veg));render()});
 /* craving explorer (desktop): hover or focus a category to preview it */
 (function(){const list=$("#cxl"),st=$("#cxs"),root=$("#cx");let cur=-1,hov=false,vis=false;
  const info=categories.map(c=>{const it=menu.filter(m=>m.category===c);return{c,ph:PHOTO_FOR_TILE[c]||PHOTO_BY_CATEGORY[c]||"",n:it.length,min:Math.min(...it.map(m=>m.price)),top:it.slice(0,4),e:catEmoji[c]}});
  list.innerHTML=info.map((o,i)=>`<button data-i="${i}"><span class="ix">${String(i+1).padStart(2,"0")}</span><span class="nm">${o.c}</span><span class="ct">${o.n}</span><span class="ar">→</span></button>`).join("");
  function show(i){if(i===cur)return;cur=i;const o=info[i];$$("#cxl button").forEach((b,j)=>b.classList.toggle("on",j===i));
-  st.innerHTML=`<div class="cx-glow"></div><div class="cx-num">${String(i+1).padStart(2,"0")}</div><div class="cx-em">${o.ph?`<img alt="${PH[o.ph].alt}" src="${imgUrl(o.ph,600)}" onerror="imgFail(this)">`:`<span>${o.e}</span>`}</div><div class="cx-info"><h3>${o.c}</h3><p>${o.n} dishes · from ₹${o.min}</p><ul>${o.top.map(m=>`<li><span>${m.name}</span><b>₹${m.price}${m.sizes?"+":""}</b></li>`).join("")}</ul><a class="btn btn-cta" href="#/menu?cat=${encodeURIComponent(o.c)}">Explore this category</a></div>`}
+  st.innerHTML=`<div class="cx-glow"></div><div class="cx-num">${String(i+1).padStart(2,"0")}</div><div class="cx-em">${o.ph?`<img alt="${PH[o.ph].alt}" src="${imgUrl(o.ph,600)}" onerror="imgFail(this)">`:`<span>${o.e}</span>`}</div><div class="cx-info"><h3>${o.c}</h3><p>${o.n} dishes · from ₹${o.min}</p><ul>${o.top.map(m=>`<li><span>${m.name}</span><b>₹${m.price}${m.sizes?"+":""}</b></li>`).join("")}</ul><a class="btn btn-cta" href="/menu?cat=${encodeURIComponent(o.c)}">Explore this category</a></div>`}
  list.addEventListener("mouseover",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)});
  list.addEventListener("focusin",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)});
  let wasOn=false;list.addEventListener("pointerdown",e=>{const b=e.target.closest("button");wasOn=!!(b&&b.classList.contains("on"))});
- list.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(!FINE&&!wasOn){show(+b.dataset.i);return}location.hash="#/menu?cat="+encodeURIComponent(info[+b.dataset.i].c)});
+ list.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(!FINE&&!wasOn){show(+b.dataset.i);return}go("/menu?cat="+encodeURIComponent(info[+b.dataset.i].c))});
  root.addEventListener("mouseenter",()=>hov=true);root.addEventListener("mouseleave",()=>hov=false);root.addEventListener("focusin",()=>hov=true);root.addEventListener("focusout",()=>hov=false);
  if(FINE&&!RM)st.addEventListener("pointermove",e=>{const r=st.getBoundingClientRect();st.style.setProperty("--sx",(e.clientX-r.left)/r.width-.5);st.style.setProperty("--sy",(e.clientY-r.top)/r.height-.5)});
  show(0);
@@ -84,7 +81,7 @@ function openFood(id){const m=menu.find(x=>x.id===id),i=menu.indexOf(m);
  $("#fdb").innerHTML=`<div class="ph" style="${col(i)};aspect-ratio:16/10;cursor:default">${m.popular||m.isNew?'<span class="badge">'+(m.isNew?'New':'★ Popular')+'</span>':''}<span style="font-size:110px">${m.e||"🍽️"}</span>${m.photo?`<img src="${imgUrl(m.photo,1000)}" srcset="${imgSet(m.photo)}" sizes="(min-width:560px) 520px,100vw" alt="${m.name}: ${PH[m.photo].alt}" decoding="async" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" onerror="imgFail(this)">`:''}</div>
  <div class="dh"><span class="fine" style="text-align:left;display:flex;gap:8px;align-items:center"><i class="vm ${m.vegetarian?"":"nv"}"></i>${m.vegetarian?"Vegetarian":"Non-vegetarian"} · ${m.category}</span>
  <h2 id="fdt">${m.name}</h2>${priceTxt(m)}${m.sizes?'<table class="hours">'+m.sizes.map(x=>`<tr><td>${x[0]}</td><td style="color:var(--ajwa-orange);font-weight:700">₹${x[1]}</td></tr>`).join("")+'</table>':''}<p>${m.description}</p>
- <h3 style="font-size:18px;margin-top:18px">Order from</h3><div class="platforms"><a class="btn pf sw" data-p="crisfood" target="_blank" rel="noopener">Crisfood</a></div></div>`;
+ <h3 style="font-size:18px;margin-top:18px">Order from</h3><div class="platforms"><a class="btn pf sw" data-p="crisfood" target="_blank" rel="noopener">Crisfood</a>${L.whatsapp?`<a class="btn pf wa" target="_blank" rel="noopener" href="${waLink("Hi Ajwa, I want to order: "+m.name)}">WhatsApp</a>`:""}</div></div>`;
  $$("#fdb [data-p]").forEach(a=>setLink(a,(itemLinks[m.name]||{})[a.dataset.p]||L[a.dataset.p]));$("#fd").showModal()}
 document.addEventListener("click",e=>{
  const o=e.target.closest("[data-order]");if(o){const f=o.closest("dialog");if(f&&f.id==="fd")f.close();$("#od").showModal();return}
@@ -112,21 +109,53 @@ if(!L.googleMapsEmbed&&L.googleMaps){const R="M-10 300C50 280 100 250 160 228S21
  <div class="mp-card"><strong>Ajwa House of Fast Food</strong><span>Millat Nagar, Road Number 4, Bhiwandi</span><a class="btn btn-cta" href="${L.googleMaps}" target="_blank" rel="noopener">Open in Google Maps</a></div></div>`}
 if(L.googleMapsEmbed)$("#map").innerHTML=`<iframe src="${L.googleMapsEmbed}" loading="lazy" title="Map to Ajwa House of Fast Food" referrerpolicy="no-referrer-when-downgrade"></iframe>`;
 setLink($("#fph"),L.phone&&"tel:"+L.phone);if(L.phone)$("#fph").textContent=L.phone.replace(/^\+91(\d{5})(\d{5})$/,"+91 $1 $2");
-/* JSON-LD: only fields that exist */
-const ld={"@context":"https://schema.org","@type":"Restaurant",name:L.name,address:{"@type":"PostalAddress",streetAddress:L.address.street,addressLocality:L.address.city,postalCode:L.address.postal,addressRegion:L.address.region,addressCountry:L.address.country}};
-ld.priceRange="₹200-400";ld.openingHours="Mo-Su 11:00-23:00";if(L.phone)ld.telephone=L.phone;if(L.canonical)ld.url=L.canonical;
-ld.geo={"@type":"GeoCoordinates",latitude:19.3137376,longitude:73.0724032};const same=[L.instagram,L.crisfood].filter(Boolean);if(same.length)ld.sameAs=same;
-$("#ld").textContent=JSON.stringify(ld);
+/* ===== story, offer, FSSAI, delivery, WhatsApp, quick bar ===== */
+function waLink(t){return L.whatsapp?"https://wa.me/"+L.whatsapp+"?text="+encodeURIComponent(t):""}
+$("#story").innerHTML=(L.story||[]).filter(Boolean).map(p=>`<p style="margin:0 0 14px">${p}</p>`).join("");
+if(L.offer){const o=$("#offer");o.hidden=false;const x=o.firstElementChild;x.textContent=L.offer;x.setAttribute("href",L.offerLink||"/menu")}
+if(L.fssai){const f=$("#fssai");f.hidden=false;f.textContent="FSSAI Lic. No. "+L.fssai}
+if(L.delivery){const f=$("#delivery");f.hidden=false;f.textContent=L.delivery}
+$$(".js-wa").forEach(x=>{if(L.whatsapp){x.href=waLink("Hi Ajwa, I want to order");x.hidden=false}});
+if(L.phone){const c=$("#qaCall");c.href="tel:"+L.phone;c.hidden=false;const p=$("#pvph");p.href="tel:"+L.phone;p.textContent=L.phone.replace(/^\+91(\d{5})(\d{5})$/,"+91 $1 $2")}
+/* open / closed status, always in India time */
+function tm(s){const m=/(\d{1,2})(?::(\d{2}))?\s*([AP]M)/i.exec(s||"");if(!m)return null;let h=+m[1]%12;if(/p/i.test(m[3]))h+=12;return h*60+(+m[2]||0)}
+function fmt(m){const h=Math.floor(m/60)%24,n=m%60;return(h%12||12)+(n?":"+String(n).padStart(2,"0"):"")+" "+(h<12?"AM":"PM")}
+function openInfo(){try{const p=Object.fromEntries(new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Kolkata",weekday:"long",hour:"numeric",minute:"numeric",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+ const di=days.indexOf(p.weekday.toLowerCase()),now=+p.hour*60+ +p.minute;
+ const rg=d=>{const[x,y]=(L.openingHours[d]||"").split(/\s*[-\u2013]\s*/),o=tm(x),c=tm(y);return o==null||c==null?null:[o,c<=o?c+1440:c]};
+ const t=rg(days[di]),y=rg(days[(di+6)%7]);
+ if(t&&now>=t[0]&&now<t[1])return"Open now \u00b7 until "+fmt(t[1]);
+ if(y&&now+1440<y[1])return"Open now \u00b7 until "+fmt(y[1]);
+ if(t&&now<t[0])return"Closed now \u00b7 opens "+fmt(t[0]);
+ const n=rg(days[(di+1)%7]);return n?"Closed now \u00b7 opens tomorrow "+fmt(n[0]):""}catch(e){return""}}
+(function(){const s=openInfo();if(!s)return;$$(".js-open").forEach(x=>{x.hidden=false;x.textContent=s;x.classList.toggle("is-closed",s[0]==="C")})})();
 /* chrome */
 const hd=$("#hd"),tb=$("#top-btn");
-addEventListener("scroll",()=>{hd.classList.toggle("small",scrollY>40);tb.classList.toggle("show",scrollY>600)},{passive:true});
+addEventListener("scroll",()=>{hd.classList.toggle("small",scrollY>40);tb.classList.toggle("show",scrollY>600);$("#qa").classList.toggle("show",scrollY>240)},{passive:true});
 tb.onclick=()=>scrollTo({top:0});
 const bg=$("#bg"),dr=$("#dr");bg.onclick=()=>{const o=dr.classList.toggle("open");bg.setAttribute("aria-expanded",o);bg.textContent=o?"✕":"☰"};
 dr.addEventListener("click",e=>{if(e.target.tagName==="A"){dr.classList.remove("open");bg.textContent="☰"}});
-const titles={home:"Ajwa House of Fast Food | Bhiwandi",menu:"Menu | Ajwa House of Fast Food",about:"About | Ajwa House of Fast Food",location:"Location | Ajwa House of Fast Food"};
-function route(){const[h,qs]=location.hash.replace(/^#\/?/,"").split("?");const pg=titles[h]?h:"home";
+const PAGES={"":"home",menu:"menu",about:"about",location:"location",privacy:"privacy"};
+const META={
+ home:["Ajwa House of Fast Food | Bhiwandi","Pizza, burgers, shawarma, sandwiches and chaat at Millat Nagar, Bhiwandi. Browse the full menu and order on Crisfood, WhatsApp or call."],
+ menu:["Menu & Prices | Ajwa House of Fast Food, Bhiwandi","Full menu with prices: chicken and veg pizzas, burgers, sandwiches, rolls, shawarma, chaat, fries, sweets and meal combos."],
+ about:["About | Ajwa House of Fast Food","About Ajwa House of Fast Food, a local fast-food spot in Millat Nagar, Bhiwandi."],
+ location:["Location, Hours & Contact | Ajwa House of Fast Food","Find Ajwa House of Fast Food at Millat Nagar, Road Number 4, Nashik Rd, Bhiwandi 421302. Opening hours, phone, WhatsApp and directions."],
+ privacy:["Privacy policy | Ajwa House of Fast Food","How this website handles your data."],
+ notfound:["Page not found | Ajwa House of Fast Food","This page does not exist."]};
+function setMeta(pg){const[t,d]=META[pg],base=(L.canonical||location.origin).replace(/\/$/,"");document.title=t;
+ $('meta[name="description"]').content=d;$('meta[property="og:title"]').content=t;$('meta[property="og:description"]').content=d;
+ $("#cn").href=base+(pg==="home"||pg==="notfound"?"/":"/"+pg);$("#rb").content=pg==="notfound"?"noindex,follow":"index,follow"}
+function go(u){const same=u===location.pathname+location.search;if(!same)history.pushState(null,"",u);route()}
+/* old shared links like /#/menu keep working */
+if(/^#\//.test(location.hash))history.replaceState(null,"","/"+location.hash.slice(2));
+function route(){const key=location.pathname.replace(/^\/+|\/+$/g,"").replace(/\.html$/,"").replace(/^index$/,""),pg=Object.prototype.hasOwnProperty.call(PAGES,key)?PAGES[key]:"notfound";
  $$("[data-page]").forEach(e=>e.hidden=!e.dataset.page.split(" ").includes(pg));
- $$("header a[href^='#/']").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#/"+(pg==="home"?"":pg)?"page":"false"));
- if(pg==="menu"){const c=new URLSearchParams(qs||"").get("cat");setCat(c&&categories.includes(c)?c:"All")}
- document.title=titles[pg];scrollTo(0,0);pageIn()}
-tagRv();addEventListener("hashchange",route);route();
+ $$("header a[href^='/'],#dr a").forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="/"+(pg==="home"?"":pg)?"page":"false"));
+ if(pg==="menu"){const c=new URLSearchParams(location.search).get("cat");setCat(c&&categories.includes(c)?c:"All")}
+ setMeta(pg);scrollTo(0,0);pageIn()}
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[href^='/']");
+ if(!a||a.target||a.hasAttribute("download")||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+ const u=a.getAttribute("href");if(u.startsWith("//")||u.startsWith("/_vercel")||u.startsWith("/assets"))return;
+ e.preventDefault();const d=a.closest("dialog");if(d&&d.open)d.close();go(u)});
+tagRv();addEventListener("popstate",route);route();
