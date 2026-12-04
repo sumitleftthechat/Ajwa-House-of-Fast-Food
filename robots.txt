@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ajwa-house-of-fast-food.vercel.app/sitemap.xml
